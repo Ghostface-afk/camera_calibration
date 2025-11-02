@@ -1,0 +1,46 @@
+camera_calibration_project/
+│
+├── data/
+│   └── calibration_images/          # Raw checkerboard images for calibration
+│
+├── src/
+│   ├── calibration/                 # --- Lawrence’s main area ---
+│   │   ├── detect_corners.py        # Step 1: Detect checkerboard corners
+│   │   ├── calibrate_camera.py      # Step 2: Implement Zhang’s method
+│   │   └── compute_error.py         # Step 3: Compute reprojection error
+│   │
+│   ├── transformation/              # --- Bree’s main area ---
+│   │   ├── undistort_image.py       # Lens distortion correction
+│   │   ├── find_homography.py       # Homography estimation
+│   │   └── rectify_perspective.py   # Perspective correction for docs/buildings
+│   │
+│   ├── utils/                       # --- Shared helpers ---
+│   │   ├── file_utils.py            # Save/load .npy, read images, etc.
+│   │   ├── visualization.py         # Draw corners, side-by-side comparison
+│   │   └── constants.py             # Checkerboard pattern size, paths, etc.
+│
+├── outputs/
+│   ├── calibration_results/         # Intrinsic parameters, errors
+│   ├── undistorted/                 # Corrected images
+│   ├── rectified/                   # Perspective-rectified images
+│
+├── reports/                         # Final documentation, analysis, visuals
+│   ├── figures/                     # Diagrams, result plots
+│   └── notes.md                     # Theory notes + progress logs
+│
+├── main.py                          # Master script linking all modules
+├── requirements.txt                 # Python packages used
+└── README.md                        # Overview, setup instructions, team roles
+
+| File                     | Purpose                                                       |
+| ------------------------ | ------------------------------------------------------------- |
+| `detect_corners.py`      | Detects inner corners on checkerboard images using OpenCV     |
+| `calibrate_camera.py`    | Runs Zhang’s method to compute intrinsic/extrinsic parameters |
+| `compute_error.py`       | Measures reprojection error for accuracy validation           |
+| `undistort_image.py`     | Corrects barrel/pincushion lens distortion                    |
+| `find_homography.py`     | Computes plane-to-plane mapping using keypoints               |
+| `rectify_perspective.py` | Warps tilted document/building images to top-down view        |
+| `visualization.py`       | Contains plotting and side-by-side comparison functions       |
+| `constants.py`           | Defines checkerboard size, image paths, and tuning constants  |
+| `file_utils.py`          | Handles saving/loading matrices, configs, and outputs         |
+| `main.py`                | Combines all steps into a single executable pipeline          |
